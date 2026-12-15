@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>React Basics - Exercise</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <!-- we use these two scripts for exercising -->
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <!-- babel translates JSX into JavaScript -->
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+    <!-- JSX -> same as JavaScript, but we can write HTML directly into JavaScript code -->
+    <!-- this tells babel to translate all the code inside here into normal JavaScript -->
+    <script type="text/babel">
+        /* const div = (
+            <div>
+                <p>Cotton socks</p>
+                <p>Price: $10</p>
+                <button>Add to Cart</button>
+            </div>
+        );
+        const productCost = 10 + 8 * 2;
+        console.log(productCost);
+        const productCostDisplay = <p>Product cost: ${productCost}</p>
+        */
+
+        /* const productCost = 10 + 8 * 2;
+        const shippingCost = 5;
+        const productPricing = (
+            <div>
+                <p>Product cost: ${productCost}</p>
+                <p>Shipping cost: ${shippingCost}</p>
+                <p>Total cost: ${productCost + shippingCost}</p>
+            </div>
+        );
+
+        const date = dayjs().format('MMMM D')
+        const dateModified = <p>Today is {date}</p> */
+
+        /* const time = dayjs().format('HH:mm:ss')
+        const displayTime = <p>Current time: {time}</p> */
+
+        const container = document.querySelector('.js-container');
+        // Setup REACT 
+        const root = ReactDOM.createRoot(container)
+
+        setInterval(() => {
+            const time = dayjs().format('HH:mm:ss')
+            const displayTime = <p>Current time: {time}</p>
+            root.render(displayTime);
+        }, 
+        1000);
+    </script>
+  </body>
+</html>
