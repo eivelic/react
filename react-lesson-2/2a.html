@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>2a</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <!-- we use these two scripts for exercising -->
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <!-- babel translates JSX into JavaScript -->
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <!-- JSX -> same as JavaScript, but we can write HTML directly into JavaScript code -->
+    <!-- this tells babel to translate all the code inside here into normal JavaScript -->
+    <script type="text/babel">
+
+    // 2a. Create an <App> component that returns a paragraph with the text:
+    // "Hello, welcome to my website" inside.
+    // Then, render this <App>.
+
+    function App(){
+        return (
+            <p>Hello, welcome to my website</p>  
+        );
+    }
+
+      const container = document.querySelector('.js-container');
+      // Setup REACT 
+      ReactDOM.createRoot(container).render(<App />); // render -> display something
+    </script>
+  </body>
+</html>

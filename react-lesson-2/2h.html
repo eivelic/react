@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>2h</title>
+  </head>
+  <body>
+    <div class="js-container"></div>
+
+    <!-- we use these two scripts for exercising -->
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <!-- babel translates JSX into JavaScript -->
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <!-- JSX -> same as JavaScript, but we can write HTML directly into JavaScript code -->
+    <!-- this tells babel to translate all the code inside here into normal JavaScript -->
+    <script type="text/babel">
+
+    // 2g. Continuing from 2f, some products can have a discount.
+    // Add a prop to <ProductDetails> called discountPrice. If discountPrice exits,
+    // display it under the original price.
+    // - Give the socks product a discount price of $5.45
+
+    function ProductDetails( { name, price, discountPrice }){
+        return(
+            <>
+                <p>{name}</p>
+                { !discountPrice && <p>Price: ${price}</p> }
+                { !discountPrice && <p>Discount Price: $0{discountPrice}</p> }
+                { discountPrice && <del><p>Price: ${price}</p></del> }
+                { discountPrice && <p>Discount Price: ${discountPrice}</p> }
+                <button>Add to Cart</button>
+            </>
+        );
+    }
+
+    function App(){
+        return (
+            <>
+                <ProductDetails
+                    name = "Cotton socks"
+                    price = "10.90"
+                    discountPrice = "5.45"
+                />
+                <ProductDetails
+                    name = "Tennis Balls"
+                    price = "6.00"
+                />
+                <ProductDetails
+                    name = "Plain T-Shirt"
+                    price = "7.99"
+                />
+            </>
+        );
+    }
+
+      const container = document.querySelector('.js-container');
+      // Setup REACT 
+      ReactDOM.createRoot(container).render(<App />); // render -> display something
+    </script>
+  </body>
+</html>
